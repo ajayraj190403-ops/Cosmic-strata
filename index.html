@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMIC STRATA: From Atoms to the Unknown</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: { cyan: '#00f3ff', orange: '#ff5500', violet: '#d400ff', dark: '#0a0a0c', charcoal: '#16161a' }
+                    },
+                    fontFamily: {
+                        mono: ['"Space Mono"', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syncopate', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-cyber-dark text-white font-sans overflow-x-hidden selection:bg-cyber-cyan selection:text-black">
+
+    <canvas id="ambient-canvas" class="fixed top-0 left-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+    <div id="smooth-wrapper" class="relative z-10">
+        
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center chapter-section" data-color="#00f3ff">
+            <div class="glass-panel p-8 md:p-16 rounded-2xl max-w-4xl mx-auto gs-reveal">
+                <div class="wireframe-atom mx-auto mb-8">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit orbit-3"></div>
+                    <div class="nucleus"></div>
+                </div>
+                <h1 class="font-display text-4xl md:text-6xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-white mb-4">COSMIC STRATA</h1>
+                <p class="font-mono text-cyber-cyan tracking-widest uppercase text-sm md:text-base">From Atoms to the Unknown</p>
+                <div class="mt-8 text-gray-400 font-mono text-xs">SCROLL TO INITIATE SEQUENCE <br> ↓</div>
+            </div>
+        </section>
+
+        <section id="ch1" class="min-h-screen flex items-center py-20 px-6 chapter-section" data-color="#00f3ff">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="gs-reveal">
+                    <h2 class="font-display text-3xl text-cyber-cyan mb-2">CH 1: THE REACTOR CORE</h2>
+                    <h3 class="font-mono text-xl text-gray-300 mb-6 border-l-2 border-cyber-cyan pl-4">Chernobyl & Radiation Physics</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">The destroyed reactor at Chernobyl appeared to "breathe" due to extreme thermal updrafts and burning graphite. But the true danger was invisible.</p>
+                    <p class="text-gray-400 leading-relaxed mb-6">Ionizing radiation physically acts like microscopic bowling balls, slamming into atoms and violently knocking orbiting electrons completely out of their structure, leaving them chemically unstable.</p>
+                    <div class="glass-panel p-4 inline-block font-mono text-sm">
+                        <span class="text-cyber-cyan">METRIC:</span> ROENTGEN (R) - Measures ionized air charge.
+                    </div>
+                </div>
+                
+                <div class="glass-panel h-80 rounded-xl relative flex flex-col items-center justify-center overflow-hidden gs-reveal">
+                    <div id="interactive-atom" class="relative w-32 h-32">
+                        <div class="absolute inset-0 rounded-full border border-cyber-cyan/30"></div>
+                        <div class="core absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-cyber-cyan rounded-full shadow-[0_0_15px_#00f3ff]"></div>
+                        <div id="electron" class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full"></div>
+                        <div id="radiation-beam" class="absolute top-0 -left-32 w-16 h-1 bg-cyber-orange opacity-0 rounded-full"></div>
+                    </div>
+                    <button id="btn-ionize" class="mt-12 cyber-btn font-mono text-xs text-cyber-cyan border border-cyber-cyan px-4 py-2 hover:bg-cyber-cyan hover:text-black transition-colors">TRIGGER IONIZING STRIKE</button>
+                    <div id="ion-status" class="absolute top-4 right-4 font-mono text-xs text-green-500">STATUS: STABLE</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ch2" class="min-h-screen flex items-center py-20 px-6 chapter-section" data-color="#ff5500">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="gs-reveal mb-12 text-center">
+                    <h2 class="font-display text-3xl text-cyber-orange mb-2">CH 2: FIRE OF CREATION</h2>
+                    <h3 class="font-mono text-xl text-gray-300 border-b border-cyber-orange/30 pb-4 inline-block">Atomic vs. Hydrogen</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass-panel p-8 rounded-xl gs-reveal">
+                        <h4 class="font-display text-xl text-white mb-4">FISSION (Atomic Bomb)</h4>
+                        <p class="text-gray-400 font-sans mb-6">Splitting heavy, unstable atoms (Uranium/Plutonium). Releases immense heat and triggers a chain reaction.</p>
+                        <div class="font-mono text-sm text-gray-500 mb-2">YIELD MEASUREMENT: KILOTONS</div>
+                        <div class="w-full bg-cyber-charcoal h-4 rounded-full overflow-hidden">
+                            <div class="h-full bg-white w-0" id="bar-fission"></div>
+                        </div>
+                        <div class="font-mono text-xs text-right mt-1 text-white">~15 KT (Hiroshima)</div>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-xl gs-reveal border-cyber-orange/50">
+                        <h4 class="font-display text-xl text-cyber-orange mb-4">FUSION (Hydrogen Bomb)</h4>
+                        <p class="text-gray-400 font-sans mb-6">Forcing light atoms (Hydrogen) to combine. Requires the massive heat of a Fission bomb just to act as the "spark plug."</p>
+                        <div class="font-mono text-sm text-cyber-orange mb-2">YIELD MEASUREMENT: MEGATONS</div>
+                        <div class="w-full bg-cyber-charcoal h-4 rounded-full overflow-hidden relative">
+                            <div class="h-full bg-cyber-orange w-0" id="bar-fusion"></div>
+                        </div>
+                        <div class="font-mono text-xs text-right mt-1 text-cyber-orange">~50,000 KT (Tsar Bomba)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ch3" class="min-h-screen flex items-center py-20 px-6 chapter-section relative" data-color="#d400ff">
+            <div id="annihilation-flash" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-50"></div>
+            
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full z-10">
+                <div class="gs-reveal order-2 md:order-1">
+                    <div class="glass-panel h-80 rounded-xl flex flex-col items-center justify-center relative overflow-hidden">
+                        <div class="flex gap-24 items-center relative w-full justify-center h-32">
+                            <div id="matter-particle" class="w-8 h-8 rounded-full bg-cyber-cyan shadow-[0_0_20px_#00f3ff] flex items-center justify-center font-mono text-black font-bold">+</div>
+                            <div id="antimatter-particle" class="w-8 h-8 rounded-full bg-cyber-violet shadow-[0_0_20px_#d400ff] flex items-center justify-center font-mono text-black font-bold">-</div>
+                        </div>
+                        <button id="btn-annihilate" class="mt-8 cyber-btn font-mono text-xs text-cyber-violet border border-cyber-violet px-4 py-2 hover:bg-cyber-violet hover:text-white transition-all shadow-[0_0_10px_rgba(212,0,255,0.2)]">SIMULATE ANNIHILATION</button>
+                    </div>
+                </div>
+
+                <div class="gs-reveal order-1 md:order-2">
+                    <h2 class="font-display text-3xl text-cyber-violet mb-2">CH 3: THE MIRROR REALM</h2>
+                    <h3 class="font-mono text-xl text-gray-300 mb-6 border-l-2 border-cyber-violet pl-4">Antimatter & Absolute Conversion</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">For every fundamental particle, a mirror "antiparticle" exists with an opposite charge. Positrons and Antiprotons are the ghosts of normal matter.</p>
+                    <p class="text-gray-400 leading-relaxed mb-6">When they touch, they annihilate with 100% efficiency. Unlike nuclear weapons (which convert ~1% of mass), antimatter converts entirely to energy following E=mc&sup2;.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ch4" class="min-h-screen flex flex-col justify-center py-20 px-6 chapter-section" data-color="#ff003c">
+            <div class="max-w-4xl mx-auto text-center gs-reveal w-full">
+                <h2 class="font-display text-4xl text-red-500 mb-2 glitch-text" data-text="WARNING: COSMIC THREATS">WARNING: COSMIC THREATS</h2>
+                <div class="flex justify-center items-center gap-4 text-red-500 mb-12">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <span class="font-mono tracking-widest">EXTREME DENSITY DETECTED</span>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 text-left">
+                    <div class="glass-panel p-6 border-red-500/30">
+                        <h4 class="font-mono text-red-400 mb-2">> NEUTRONIUM</h4>
+                        <p class="text-sm text-gray-400">The crushed core of a dead star. A single teaspoon transported to Earth would violently expand due to lack of gravity, exploding with the force of millions of nuclear weapons.</p>
+                    </div>
+                    <div class="glass-panel p-6 border-red-500/30">
+                        <h4 class="font-mono text-red-400 mb-2">> STRANGE MATTER</h4>
+                        <p class="text-sm text-gray-400">The "Midas Touch of Death." An infectious theoretical liquid of quarks. If a microscopic droplet touched Earth, it would convert the entire planet into a dead lump of strange matter in hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ch5" class="min-h-screen flex relative overflow-hidden chapter-section" data-color="#111111">
+            <div class="absolute inset-0 flex">
+                <div id="dm-side" class="w-1/2 h-full bg-cyber-charcoal relative flex items-center justify-end p-8 border-r border-gray-800">
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_#ffffff_1px,_transparent_1px)] bg-[size:20px_20px]"></div>
+                    <div class="max-w-sm text-right z-10 gs-reveal">
+                        <h2 class="font-display text-2xl text-gray-300">DARK MATTER</h2>
+                        <h3 class="font-mono text-sm text-gray-500 mb-4">~27% / The Invisible Glue</h3>
+                        <p class="text-gray-400 text-sm">Exerts massive gravity. It builds the cosmic web, holding spinning galaxies together so they don't tear themselves apart.</p>
+                    </div>
+                </div>
+                <div id="de-side" class="w-1/2 h-full bg-black relative flex items-center justify-start p-8">
+                    <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.1) 40px, rgba(255,255,255,0.1) 80px);"></div>
+                    <div class="max-w-sm text-left z-10 gs-reveal">
+                        <h2 class="font-display text-2xl text-white">DARK ENERGY</h2>
+                        <h3 class="font-mono text-sm text-gray-500 mb-4">~68% / The Great Expander</h3>
+                        <p class="text-gray-400 text-sm">A repulsive force pushing empty space apart. It is accelerating the expansion of the universe, currently winning the cosmic tug-of-war.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
