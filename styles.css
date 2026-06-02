@@ -1,0 +1,104 @@
+/* Glassmorphism & Cyber Utilities */
+.glass-panel {
+    background: rgba(22, 22, 26, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 100%; h: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.cyber-btn:hover::before {
+    left: 100%;
+}
+
+/* Atom Wireframe Animation (Hero) */
+.wireframe-atom {
+    position: relative;
+    width: 100px; h: 100px;
+    transform-style: preserve-3d;
+    animation: rotateAtom 10s linear infinite;
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px; height: 15px;
+    background: #00f3ff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #00f3ff;
+}
+
+.orbit {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    border-radius: 50%;
+}
+
+.orbit-1 { transform: rotateX(65deg) rotateY(0deg); }
+.orbit-2 { transform: rotateX(65deg) rotateY(60deg); }
+.orbit-3 { transform: rotateX(65deg) rotateY(120deg); }
+
+@keyframes rotateAtom {
+    0% { transform: rotateZ(0deg) rotateY(0deg); }
+    100% { transform: rotateZ(360deg) rotateY(360deg); }
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+    position: relative;
+}
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #00f3ff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #ff003c;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 31px, 0); transform: skew(0.8deg); }
+    5% { clip: rect(70px, 9999px, 94px, 0); transform: skew(0.1deg); }
+    10% { clip: rect(30px, 9999px, 10px, 0); transform: skew(0.5deg); }
+    15% { clip: rect(90px, 9999px, 50px, 0); transform: skew(0.2deg); }
+    20% { clip: rect(20px, 9999px, 80px, 0); transform: skew(1deg); }
+    100% { clip: rect(20px, 9999px, 80px, 0); transform: skew(0deg); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.1deg); }
+    5% { clip: rect(20px, 9999px, 40px, 0); transform: skew(0.5deg); }
+    10% { clip: rect(80px, 9999px, 10px, 0); transform: skew(0.2deg); }
+    15% { clip: rect(10px, 9999px, 90px, 0); transform: skew(0.8deg); }
+    20% { clip: rect(50px, 9999px, 30px, 0); transform: skew(0.3deg); }
+    100% { clip: rect(50px, 9999px, 30px, 0); transform: skew(0deg); }
+}
